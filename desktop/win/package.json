@@ -1,0 +1,14 @@
+{
+  "name": "chainchat",
+  "productName": "ChainChat",
+  "version": "1.9.3",
+  "description": "ChainChat · blockchain encrypted chat",
+  "main": "main.js",
+  "author": "ChainChat",
+  "license": "MIT",
+  "private": true,
+  "devDependencies": {
+    "electron": "28.3.3",
+    "@electron/packager": "18.3.3"
+  }
+}

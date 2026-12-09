@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "network_id": "CC-UGMKKT4N",
+  "name": "ChainChat",
+  "genesis": "0de6f4a1326108c02a8b02e05328506b4b161b458e9145604b0339fa0dbede61",
+  "admin_id": "JWAJZ",
+  "admin_pub": "",
+  "admin_x_pub": "",
+  "seeds": [],
+  "params_version": 114,
+  "created_at": 1795879800
+}

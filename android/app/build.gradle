@@ -1,0 +1,60 @@
+plugins {
+    id 'com.android.application'
+    id 'com.chaquo.python'
+}
+
+android {
+    namespace 'com.chainchat.android'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "com.chainchat.android"
+        minSdk 24
+        targetSdk 33
+        versionCode 6
+        versionName "0.0.6"
+        ndk { abiFilters "arm64-v8a", "x86_64" }
+        python {
+            buildPython "/usr/bin/python3"
+            version "3.9"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packagingOptions { jniLibs { useLegacyPackaging true } }
+}
+
+// Stage the backend and frontend from the project root into the Python source directory, sharing one codebase with desktop
+def pythonSrc = layout.buildDirectory.dir("python-src")
+tasks.register('syncPython', Copy) {
+    from(rootProject.projectDir.parentFile) {
+        include 'desktop_entry.py'
+        include 'android_boot.py'
+        include 'chainchat/**/*.py'
+        include 'chainchat/web/**'
+        include 'chainchat/mainnet.json'
+        include 'chainchat/edition.txt'
+        include 'chainchat/version.txt'
+        include 'edition.txt'
+        exclude 'chainchat/**/__pycache__/**'
+    }
+    into pythonSrc
+}
+tasks.named('preBuild') { dependsOn 'syncPython' }
+tasks.configureEach { t ->
+    if (t.name.startsWith('merge') && t.name.endsWith('PythonSources')) {
+        t.dependsOn 'syncPython'
+    }
+}
+android.sourceSets.main.python.srcDirs = [pythonSrc.get().asFile]
